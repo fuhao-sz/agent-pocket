@@ -11,7 +11,8 @@ ROOT=Path(__file__).resolve().parents[1]
 PRIVATE={"devices.json","console.bin","folders.json","vapid.bin","auth.json",".env","credentials.json"}
 EXCLUDED={".sqlite",".db",".pem",".pfx",".jsonl",".key",".onnx",".wav",".log"}
 DOCS={"README.md","README.zh-CN.md","PRIVACY.md","LICENSE","THIRD_PARTY.md","CHANGELOG.md",
-      "CONTRIBUTING.md","SECURITY.md","docs/preview.png"}
+      "CONTRIBUTING.md","SECURITY.md","docs/preview.png","docs/mobile.md","docs/mobile.zh-CN.md"}
+DOCS.update(f"docs/{step}-{lang}.png" for step in ("connect","pair","alerts") for lang in ("zh","en"))
 
 
 def verify(name):

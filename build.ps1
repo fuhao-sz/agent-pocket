@@ -32,7 +32,9 @@ foreach ($file in 'CONTRIBUTING.md','SECURITY.md') {
     Copy-Item -LiteralPath $file -Destination $folder -Force
 }
 New-Item -ItemType Directory -Path "$folder\docs" -Force | Out-Null
-Copy-Item -LiteralPath 'docs\preview.png' -Destination "$folder\docs" -Force
+foreach ($file in 'preview.png','mobile.md','mobile.zh-CN.md','connect-zh.png','connect-en.png','pair-zh.png','pair-en.png','alerts-zh.png','alerts-en.png') {
+    Copy-Item -LiteralPath "docs\$file" -Destination "$folder\docs" -Force
+}
 & $python -B tools/notices.py "$folder\_internal\licenses"
 if ($LASTEXITCODE) { throw 'License collection failed' }
 try {

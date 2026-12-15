@@ -1,8 +1,19 @@
 # Agent Pocket 2.5
 
-[**下载 Windows x64 安装包**](https://github.com/fuhao-sz/agent-pocket/releases/latest/download/AgentPocket-Windows-x64.zip) · [English](README.md) · [版本记录](CHANGELOG.md) · [隐私说明](PRIVACY.md) · [问题反馈](https://github.com/fuhao-sz/agent-pocket/issues)
+[**下载 Windows x64 安装包**](https://github.com/fuhao-sz/agent-pocket/releases/latest/download/AgentPocket-Windows-x64.zip) · [手机安装与配对图解](docs/mobile.zh-CN.md) · [English](README.md) · [版本记录](CHANGELOG.md) · [隐私说明](PRIVACY.md) · [问题反馈](https://github.com/fuhao-sz/agent-pocket/issues)
 
 手机和电脑共用的会话控制台，适配 iPhone、Android 与桌面浏览器。私网使用 Tailscale Serve 提供 HTTPS。服务读取本机 Codex 与 Claude Code 的会话记录，默认不开放局域网和公网端口。
+
+## 外出用手机连接，先下载什么？
+
+| 设备 | 官方下载入口 |
+| --- | --- |
+| Windows 10/11 x64 电脑 | [Agent Pocket 安装包](https://github.com/fuhao-sz/agent-pocket/releases/latest/download/AgentPocket-Windows-x64.zip) 和 [Tailscale 电脑版](https://tailscale.com/download/windows) |
+| 安卓手机 | [Tailscale 安卓版](https://tailscale.com/download/android) 或 [官方 APK 下载页](https://pkgs.tailscale.com/stable/#android) |
+| iPhone | [App Store 下载 Tailscale](https://apps.apple.com/us/app/tailscale/id1470499037?ls=1) · [iOS 官网入口](https://tailscale.com/download/ios) |
+| 安卓备用通知（可选） | [ntfy 官方 APK 发布页](https://github.com/binwiederhier/ntfy-android/releases/latest) · [其他官方下载方式](https://ntfy.sh/#subscribe) |
+
+**手机只需先装 Tailscale**。用手机扫电脑「设备」页的二维码，把 Agent Pocket 添加到主屏幕即可，无需另装 Agent Pocket APK。先试内置推送，收不到通知再装 ntfy。[查看配对图解](docs/mobile.zh-CN.md)
 
 ![使用示例数据展示的项目会话、实时回复和多机总览](docs/preview.png)
 
@@ -64,7 +75,7 @@
 ## 在这台电脑上启动
 
 1. 双击 `start.cmd`。已启动时会重新打开管理页。首次运行需要保留启动窗口。Tailscale 离线时仍可在本机查看会话。
-2. 在「设备」里打开远程访问。若已有二维码，直接扫码。手机上安装 Tailscale、登录同一网络并连接。可用 [iOS 版](https://apps.apple.com/app/tailscale/id1470499037) 或 [Android 版](https://tailscale.com/download/android)。
+2. 在「设备」里打开远程访问。若已有二维码，直接扫码。手机上安装 Tailscale、登录同一网络并连接。可用 [iOS 版](https://tailscale.com/download/ios) 或 [Android 版](https://tailscale.com/download/android)。
 3. 用 Safari 或 Chrome 打开二维码中的网址。iPhone 在分享菜单选「添加到主屏幕」，Android 在浏览器菜单选「安装应用」或「添加到主屏幕」。建议从新图标启动后再配对，避免浏览器和主屏幕应用的登录状态相互隔离。
 4. 输入电脑显示的 8 位配对码。每个码最多尝试 6 次，有效 5 分钟，成功一次即作废。另一台手机需要点「生成新码」。配对授权保留 30 天，可随时在电脑撤销。
 5. 关闭手机 Wi-Fi 后重新打开应用，检查已连接和最近更新。外出时电脑需保持开机、联网、未睡眠，手机和电脑的 Tailscale 均需在线。

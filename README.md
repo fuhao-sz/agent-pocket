@@ -1,8 +1,21 @@
 # Agent Pocket
 
-[**Download for Windows x64**](https://github.com/fuhao-sz/agent-pocket/releases/latest/download/AgentPocket-Windows-x64.zip) · [简体中文](README.zh-CN.md) · [Releases](https://github.com/fuhao-sz/agent-pocket/releases) · [Privacy](PRIVACY.md) · [Third-party software](THIRD_PARTY.md)
+[**Windows x64 ZIP**](https://github.com/fuhao-sz/agent-pocket/releases/latest/download/AgentPocket-Windows-x64.zip) · [Phone setup with screenshots](docs/mobile.md) · [中文安装图解](docs/mobile.zh-CN.md) · [简体中文](README.zh-CN.md)
 
 Start a coding task on your Windows PC from your phone. Follow Codex and Claude Code as they work, send a follow-up with a screenshot, and open the result on Android or iPhone. The agents run on your own computers. The mobile client is an installable web app.
+
+## Downloads
+
+| Device | What to install for remote access |
+| --- | --- |
+| Windows 10/11 x64 | [Agent Pocket ZIP](https://github.com/fuhao-sz/agent-pocket/releases/latest/download/AgentPocket-Windows-x64.zip) and [Tailscale for Windows](https://tailscale.com/download/windows) |
+| Android | [Tailscale](https://tailscale.com/download/android) or [official APK](https://pkgs.tailscale.com/stable/#android) |
+| iPhone | [Tailscale on the App Store](https://apps.apple.com/us/app/tailscale/id1470499037?ls=1) · [iOS download page](https://tailscale.com/download/ios) |
+| Android alerts only | [ntfy APK](https://github.com/binwiederhier/ntfy-android/releases/latest) · [Other official options](https://ntfy.sh/#subscribe) |
+
+**On your phone**, connect Tailscale, scan the QR code in **Devices** on your PC and add Agent Pocket to your home screen. No separate Agent Pocket APK is needed. Try built-in notifications before installing ntfy. [Follow the illustrated steps](docs/mobile.md).
+
+[Releases and checksums](https://github.com/fuhao-sz/agent-pocket/releases) · [Privacy](PRIVACY.md) · [Third-party software](THIRD_PARTY.md)
 
 ![Project chats, a live Codex reply and the multi-PC overview, shown with sample data](docs/preview.png)
 
