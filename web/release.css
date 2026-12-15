@@ -1,0 +1,64 @@
+.bubble.markdown{white-space:normal;line-height:1.72;font-size:15px}
+.markdown p,.markdown li{color:inherit;font-size:inherit}
+.markdown h1,.markdown h2,.markdown h3,.markdown h4{margin:1em 0 .35em;line-height:1.4}
+.markdown h1{font-size:1.35em}
+.markdown h2{font-size:1.21em}
+.markdown h3{font-size:1.08em}
+.markdown strong{display:inline;font-size:inherit;font-weight:680;white-space:normal}
+.markdown a{color:#00705f;text-underline-offset:3px}
+.markdown ol,.markdown ul{padding-left:1.5em;margin:.45em 0}
+.markdown blockquote{margin:10px 0;border-left:3px solid #54b4a1;padding:5px 12px;color:#426866;background:#f5faf9}
+.markdown table{display:block;max-width:100%;overflow:auto;white-space:nowrap;border-spacing:0;font-size:14px;margin:12px 0}
+.markdown th,.markdown td{text-align:left;padding:8px 12px;border-bottom:1px solid #dbe6e5}
+.markdown th{background:#edf5f4}
+.markdown code{font:13px/1.65 Consolas,monospace}
+.markdown :not(pre)>code{background:#edf3f2;border-radius:5px;padding:.16em .32em}
+.markdown pre{overflow:auto;margin:0}
+.code-block{margin:12px 0;border:1px solid #dce7e5;border-radius:13px;overflow:hidden}
+.code-block>div,#taskBar{display:flex;align-items:center;gap:10px;background:#eff6f4;padding:6px 13px;font-size:13px;color:#46655f}
+.code-block button,#taskBar button{color:#006e57;font-weight:600;padding:5px}
+.code-block button,#taskBar span{margin-right:0}
+.code-block button{margin-left:auto}
+#taskBar:empty{display:none}
+#taskBar span{flex:1}
+#taskBar [data-task=stop]{color:#ab4d34}
+.signal{display:inline-block;width:7px;height:7px;border-radius:50%;background:#11a280;margin-right:6px}
+#streaming .bubble:after{content:"";display:inline-block;vertical-align:middle;width:6px;height:16px;background:#21a58b;margin-left:4px}
+#taskBar{flex:none}
+#receipt.waiting{color:#76500b}
+
+.model-row,.host-heading,.usage-total,.host-card .quota,.host-card button.task-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.model-row{margin:0 0 7px;font-size:11px;color:#55726e}
+.model-row select{font:inherit;font-size:12px;color:#24635b;max-width:56%;min-height:29px;background:#fff;border:none;text-overflow:ellipsis}
+.usage-note{font-variant-numeric:tabular-nums;text-align:right}
+.host-heading>button{padding:8px 16px;color:var(--mint);font-weight:600}
+.total-grid{display:grid;grid-template-columns:repeat(3,1fr);background:#eff7f5;border-radius:15px;margin:16px 0;padding:14px 8px}
+.total-grid div{text-align:center;font-size:12px;color:#4c6c68}
+.total-grid b{display:block;color:#114e46;font-size:24px;font-weight:620}
+.host-card small,.quota{color:#617678;font-size:12px}
+.host-card h3{font-size:13px;color:#5b7371;margin:18px 0 6px}
+.host-card .quota{margin-top:10px}
+.host-card .quota button{margin:0;flex:none;font-size:12px;padding:8px 9px;color:#1b5d53;background:#edf5f3}
+.host-card button.task-row{width:100%;background:white;padding:10px 0;border-radius:0;text-align:left;border-bottom:1px solid var(--line);margin:0}
+.task-row div{flex:1;min-width:0}
+.task-row strong,.task-row small{margin:0;display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.task-row small{font-weight:400;margin-top:4px}
+@media(max-width:800px){footer nav button{padding-inline:3px}#composer{max-height:67dvh}}
+
+.header-actions{display:flex;align-items:center;gap:12px}
+[data-language]{font:600 12px/1.4 system-ui,sans-serif;color:#476662;border:1px solid #dbe6e4;border-radius:9px;padding:6px 9px}
+.loginbox [data-language]{margin-top:10px}
+.setup a{color:var(--mint)}
+.setup .pc{padding-block:9px}
+:lang(en) .metrics{justify-content:space-between;gap:9px}
+:lang(en) .metrics span{white-space:normal}
+:lang(en) .fold em{font-size:11px}
+:lang(en) .compose-row select{font-size:12px;padding-inline:4px}
+:lang(en) .compose-row select.effort{flex:1.35}
+@media(max-width:400px){
+ :lang(en) .brand{font-size:16px;gap:6px}
+ :lang(en) header{padding:0 11px}
+ .header-actions{gap:7px}
+ :lang(en) .metrics span{font-size:11px}
+ :lang(en) .machine-row button{font-size:12px}
+}

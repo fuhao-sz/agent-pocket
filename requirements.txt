@@ -1,0 +1,8 @@
+fastapi==0.162.0
+uvicorn==0.54.0
+cryptography==50.0.2
+qrcode[pil]==8.2
+httpx==0.28.1
+py-vapid==1.9.6
+http-ece==1.2.2
+sherpa-onnx==2.0.4; sys_platform == "win32"
