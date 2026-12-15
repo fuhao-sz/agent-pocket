@@ -172,5 +172,6 @@
   "项目目录不可用，未发送": "Folder unavailable. Not sent.",
   "默认会话": "Default chats",
   "），消息未发送": "). Not sent.",
-  "，请重试或重新订阅": ". Retry or subscribe again."
+  "，请重试或重新订阅": ". Retry or subscribe again.",
+  "请等待当前操作完成": "Wait for the current operation to finish."
 }

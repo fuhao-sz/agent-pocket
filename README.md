@@ -23,7 +23,18 @@ Start a coding task on your Windows PC from your phone. Follow Codex and Claude 
 
 **Only pair trusted devices.** They can read conversations across projects and start tasks using your PC's accounts. Keep the service on a private network.
 
-## Get connected
+## Setup assistant in 2.6
+
+Download the standard **AgentPocket-Windows-x64.zip (Lite)**, extract everything and run `install.cmd` to choose a parent folder. You can also run `AgentPocket.exe` directly.
+
+1. Open **Devices → Setup assistant**. Install and sign in to either agent. WinGet can install or upgrade supported CLIs with Windows prompts. Restart Agent Pocket if a newly installed CLI is missing.
+2. **Install recommended** adds missing Tailscale and Paraformer components. For remote access alone, install just Tailscale. Sign in to Tailscale yourself. Failed downloads can be retried.
+3. Expand **Phone setup** for official QR codes. To transfer an APK via the PC, choose **Get APK on PC**, pair over LAN only on trusted Wi-Fi after verifying the certificate fingerprint and open **Devices → Computers** on the phone. After joining Tailscale, enable remote access and pair again at the new address.
+4. Use **Check updates** on demand. Review each update before installing. Tailscale upgrades can interrupt connections. For Agent Pocket, download the new ZIP, finish active tasks, stop the service and reinstall to the same location. Confirm mobile updates on your phone. Custom speech paths are managed separately.
+
+**Private Full ZIP** · Run `prepare-full.cmd` in a fresh Lite extraction on a connected PC and press Y. Allow about 1 GB of free space. Copy the resulting Full ZIP to another PC you own. Keep the offline folder when extracting. Recommended components can be installed offline. Sign-in, networking and update checks still require internet. Keep the archive private. [Third-party terms](THIRD_PARTY.md)
+
+## Manual setup
 
 1. On Windows 10 or 11 x64, install and sign in to [Codex](https://developers.openai.com/codex/cli/) or [Claude Code](https://code.claude.com/docs/en/setup). Install [Tailscale](https://tailscale.com/download) on the PC and phone. Join the same private network.
 2. Download [AgentPocket-Windows-x64.zip](https://github.com/fuhao-sz/agent-pocket/releases/latest) and extract the whole archive. Double-click `install.cmd` for a per-user installation with a desktop shortcut, or run `AgentPocket.exe` directly. The bundle includes Python. Keep the service running. Use **Devices → Stop service** before upgrading.

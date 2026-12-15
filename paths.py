@@ -2,7 +2,7 @@
 import os
 from pathlib import Path
 
-VERSION="2.5.0"
+VERSION="2.6.0"
 BASE=Path(os.getenv("LOCALAPPDATA") or Path.home())/"AgentPocket"
 LEGACY=Path("D:/AgentPocket/data")
 DATA=Path(os.getenv("POCKET_DATA") or (LEGACY if (LEGACY/"devices.json").is_file() else BASE/"data")).resolve()

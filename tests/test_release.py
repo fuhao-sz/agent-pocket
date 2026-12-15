@@ -56,7 +56,7 @@ class ReleaseTests(unittest.TestCase):
                 if lang=="en":
                     self.assertNotRegex(result.text,r"[\u4e00-\u9fff]")
         self.assertEqual(self.phone.get("/ui/en/agents.py").status_code,404)
-        self.assertEqual(app.setup()["version"],"2.5.0")
+        self.assertEqual(app.setup()["version"],"2.6.0")
 
     def test_delta_and_job_identity(self):
         with live.owned(self.sid) as t:

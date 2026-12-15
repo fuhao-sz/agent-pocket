@@ -32,11 +32,14 @@ foreach ($file in 'CONTRIBUTING.md','SECURITY.md') {
     Copy-Item -LiteralPath $file -Destination $folder -Force
 }
 New-Item -ItemType Directory -Path "$folder\docs" -Force | Out-Null
-foreach ($file in 'preview.png','mobile.md','mobile.zh-CN.md','connect-zh.png','connect-en.png','pair-zh.png','pair-en.png','alerts-zh.png','alerts-en.png') {
+foreach ($file in 'preview.png','mobile.md','mobile.zh-CN.md','assistant-zh.png','assistant-en.png','connect-zh.png','connect-en.png','pair-zh.png','pair-en.png','alerts-zh.png','alerts-en.png') {
     Copy-Item -LiteralPath "docs\$file" -Destination "$folder\docs" -Force
 }
 & $python -B tools/notices.py "$folder\_internal\licenses"
 if ($LASTEXITCODE) { throw 'License collection failed' }
+Copy-Item -LiteralPath 'prepare-full.cmd' -Destination $folder -Force
+& $python -B tools/inventory.py $folder
+if ($LASTEXITCODE) { throw 'Distribution inventory failed' }
 try {
     $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot"
     & "$folder\AgentPocket.exe" --self-test
@@ -45,6 +48,7 @@ try {
     $env:PATH=$originalPath
 }
 $zip=Join-Path $OutputDirectory 'AgentPocket-Windows-x64.zip'
+if ($WithSpeechModel) { $zip=Join-Path $OutputDirectory 'AgentPocket-Windows-x64-PrivateSpeech.zip' }
 Compress-Archive -Path $folder -DestinationPath $zip -Force
 $hash=(Get-FileHash $zip -Algorithm SHA256).Hash
 Set-Content -Encoding Ascii -Path "$zip.sha256" -Value "$hash  AgentPocket-Windows-x64.zip"

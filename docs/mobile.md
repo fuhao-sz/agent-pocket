@@ -6,9 +6,14 @@ For access over mobile data, install Tailscale on both the PC and phone. Agent P
 
 ## 1. Get a QR code on Windows
 
-1. Install and sign in to [Codex](https://developers.openai.com/codex/cli/) or [Claude Code](https://code.claude.com/docs/en/setup) on Windows 10/11 x64. Install and sign in to [Tailscale for Windows](https://tailscale.com/download/windows).
-2. [Download Agent Pocket for Windows](https://github.com/fuhao-sz/agent-pocket/releases/latest/download/AgentPocket-Windows-x64.zip). Extract the entire ZIP. Double-click `install.cmd` to install, or run `AgentPocket.exe` directly.
-3. Choose **EN** to switch to English. Open **Devices → Connect a phone → Enable remote access**. Leave the page open when the Tailscale network is ready to pair.
+1. [Download Agent Pocket Lite for Windows 10/11 x64](https://github.com/fuhao-sz/agent-pocket/releases/latest/download/AgentPocket-Windows-x64.zip). Extract the entire ZIP. Double-click `install.cmd` to choose a folder or run `AgentPocket.exe` directly.
+2. Choose **EN** and open **Devices → Setup assistant**. Install and sign in to [Codex](https://developers.openai.com/codex/cli/) or [Claude Code](https://code.claude.com/docs/en/setup). Click **Install recommended** or install only [Tailscale for Windows](https://tailscale.com/download/windows) if you don't need Chinese dictation. Sign in to Tailscale from the system tray.
+
+<img src="assistant-en.png" width="610" alt="The setup assistant shows available components and a QR code to install Tailscale on a phone">
+
+Expand **Phone setup** and scan the download code. If the Android download site is unreachable, choose **Get APK on PC**. On trusted Wi-Fi, select **LAN only**, verify the certificate fingerprint, pair as in step 3 and download from **Devices → Computers** on your phone. Changing network mode disconnects the current link.
+
+Open **Devices → Connect a phone → Enable remote access**. Leave the page open when the Tailscale network is ready to pair. Use this private address for mobile data.
 
 <img src="connect-en.png" width="610" alt="The PC displays a QR code and an eight-digit code after you enable remote access">
 

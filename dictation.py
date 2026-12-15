@@ -5,6 +5,8 @@ import io
 from pathlib import Path
 import sys
 import os
+import re
+import secrets
 import threading
 import wave
 import paths
@@ -13,6 +15,12 @@ from fastapi import HTTPException
 
 ROOT=Path(__file__).parent if getattr(sys,"frozen",False) else paths.BUILD
 MODEL=Path(os.getenv("POCKET_SPEECH") or (ROOT/"paraformer" if (ROOT/"paraformer/model.int8.onnx").exists() else paths.DATA/"paraformer"))
+ACTIVE=paths.DATA/"models"/"active.txt"
+if not os.getenv("POCKET_SPEECH") and ACTIVE.is_file():
+    folder=ACTIVE.read_text("utf8").strip()
+    if re.fullmatch(r"20\d\d-\d\d-\d\d-[a-f0-9]{12}",folder) and all(
+            (ACTIVE.parent/folder/name).is_file() for name in ("model.int8.onnx","tokens.txt")):
+        MODEL=ACTIVE.parent/folder
 LIMIT=2_000_000
 _lock=threading.Lock()
 
@@ -21,13 +29,32 @@ def available():
     return (MODEL/"model.int8.onnx").is_file() and (MODEL/"tokens.txt").is_file()
 
 
-@lru_cache(maxsize=1)
-def recognizer():
+def load_model(folder):
     if not getattr(sys,"frozen",False) and str(ROOT/"asr") not in sys.path:
         sys.path.append(str(ROOT/"asr"))
     import sherpa_onnx
     return sherpa_onnx.OfflineRecognizer.from_paraformer(
-        paraformer=str(MODEL/"model.int8.onnx"),tokens=str(MODEL/"tokens.txt"),num_threads=2)
+        paraformer=str(folder/"model.int8.onnx"),tokens=str(folder/"tokens.txt"),num_threads=2)
+
+
+@lru_cache(maxsize=1)
+def recognizer():
+    return load_model(MODEL)
+
+
+def activate(staging, version):
+    global MODEL
+    if not all((staging/n).is_file() for n in ("model.int8.onnx","tokens.txt")):
+        raise ValueError("incomplete model")
+    load_model(staging)
+    target=ACTIVE.parent/(version+"-"+secrets.token_hex(6))
+    with _lock:
+        staging.rename(target)
+        marker=target.with_suffix(".tmp")
+        marker.write_text(target.name,"utf8")
+        marker.replace(ACTIVE)
+        MODEL=target
+        recognizer.cache_clear()
 
 
 def transcribe(raw):

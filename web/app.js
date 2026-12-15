@@ -366,7 +366,7 @@ if(!local&&'serviceWorker'in navigator){
 }
 history.replaceState(null,'','/');
 if(key&&local&&key!=='thread'){
- login(key).then(()=>{if(openPair&&admin)showTab('phone')});
+ login(key).then(()=>{if(openPair&&admin&&!localStorage.getItem('setupSkipped'))showTab('phone')});
 }else sync();
 setInterval(()=>{if(!document.hidden&&authenticated)sync()},3000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});

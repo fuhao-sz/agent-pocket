@@ -9,10 +9,10 @@ import zipfile
 
 ROOT=Path(__file__).resolve().parents[1]
 PRIVATE={"devices.json","console.bin","folders.json","vapid.bin","auth.json",".env","credentials.json"}
-EXCLUDED={".sqlite",".db",".pem",".pfx",".jsonl",".key",".onnx",".wav",".log"}
+EXCLUDED={".sqlite",".db",".pem",".pfx",".jsonl",".key",".onnx",".wav",".log",".apk",".msi",".bz2"}
 DOCS={"README.md","README.zh-CN.md","PRIVACY.md","LICENSE","THIRD_PARTY.md","CHANGELOG.md",
       "CONTRIBUTING.md","SECURITY.md","docs/preview.png","docs/mobile.md","docs/mobile.zh-CN.md"}
-DOCS.update(f"docs/{step}-{lang}.png" for step in ("connect","pair","alerts") for lang in ("zh","en"))
+DOCS.update(f"docs/{step}-{lang}.png" for step in ("assistant","connect","pair","alerts") for lang in ("zh","en"))
 
 
 def verify(name):
@@ -41,7 +41,11 @@ def archive(path):
     with zipfile.ZipFile(path) as z:
         assert z.testzip() is None
         names={n.replace("\\","/").removeprefix("AgentPocket/") for n in z.namelist()}
-        assert (DOCS|{"AgentPocket.exe","install.cmd","install.ps1","speech.ps1",
+        inventory=json.loads(z.read("AgentPocket/docs/distribution.json"))
+        assert {name for name in names if not name.endswith("/")}==set(inventory)|{"docs/distribution.json"}
+        for name, expected in inventory.items():
+            assert hashlib.sha256(z.read("AgentPocket/"+name)).hexdigest()==expected
+        assert (DOCS|{"AgentPocket.exe","install.cmd","install.ps1","speech.ps1","prepare-full.cmd",
                        "_internal/web/index.html","_internal/web/en.json","_internal/licenses/Python.txt"}).issubset(names)
         for name in names:
             if name=="_internal/certifi/cacert.pem":

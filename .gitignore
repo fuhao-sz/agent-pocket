@@ -18,6 +18,10 @@ node_modules/
 *.pfx
 *.zip
 *.exe
+*.msi
+*.apk
+*.tar.bz2
+offline/
 *.onnx
 *.wav
 *.jsonl

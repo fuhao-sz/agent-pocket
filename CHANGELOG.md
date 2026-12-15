@@ -1,5 +1,12 @@
 # Changes
 
+## 2.6.0
+
+- Choose the Windows installation folder and use the bilingual setup assistant in Devices.
+- Install missing remote access and speech components, check updates on demand, and retry verified downloads.
+- Scan official mobile download codes or transfer a verified APK to a paired phone.
+- Build a personal offline Full ZIP from the standard Lite distribution with `prepare-full.cmd`.
+
 ## 2.5.0
 
 - Per-user Windows installer, portable ZIP, setup checks and configurable runtime paths.

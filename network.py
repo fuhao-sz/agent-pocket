@@ -56,10 +56,23 @@ def config(app, host, port, **opts):
                           log_level="error", server_header=False, ws="none", **opts)
 
 
+def service_cli():
+    if os.name=="nt":
+        import winreg
+        try:
+            with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE,r"SYSTEM\CurrentControlSet\Services\Tailscale") as key:
+                command=winreg.QueryValueEx(key,"ImagePath")[0]
+            path=os.path.expandvars(command).strip('"').split('"')[0]
+            if Path(path).name.lower()=="tailscaled.exe":
+                return Path(path).with_name("tailscale.exe")
+        except OSError:
+            pass
+
+
 def tailscale():
     for file in [os.getenv("POCKET_TAILSCALE"),shutil.which("tailscale.exe"),
                  Path(os.environ.get("ProgramFiles",r"C:\Program Files"))/"Tailscale/tailscale.exe",
-                 Path("D:/Tailscale/tailscale.exe"),Path("D:/Program Files/Tailscale/tailscale.exe")]:
+                 service_cli(),Path("D:/Tailscale/tailscale.exe"),Path("D:/Program Files/Tailscale/tailscale.exe")]:
         if file and Path(file).is_file():
             return str(file)
     raise ValueError("未找到 Tailscale，请先安装并登录")

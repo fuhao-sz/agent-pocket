@@ -10,6 +10,7 @@ from pathlib import Path
 import secrets
 import re
 import controls
+import components
 import dictation
 import live
 import localized
@@ -530,7 +531,7 @@ def list_hosts(request: Request):
     available=peers.discover(refresh=True)
     with lock:
         saved=devices[paired(request)].get("peers",{})
-        return dict(primary=socket.gethostname(),installer=INSTALLER.is_file(),saved=[
+        return dict(primary=socket.gethostname(),installer=INSTALLER.is_file(),apks=components.manager.status()["apks"],saved=[
             dict(id=k,host=v["host"],online=available.get(v["host"],{}).get("online",False))
             for k,v in saved.items()],available=list(available.values()))
 
@@ -801,7 +802,46 @@ def setup():
         except (OSError,ValueError,subprocess.SubprocessError):
             return False
     return dict(version=VERSION,codex=installed(agents.codex_exe),claude=installed(agents.claude_exe),
+                tsVersion=components.tailscale_version(),tsOnline=components.tailscale_online(),
+                customSpeech=bool(os.getenv("POCKET_SPEECH")),
+                speechVersion=dictation.MODEL.name[:10] if dictation.MODEL.parent==dictation.ACTIVE.parent else "",
+                offline=all((components.OFFLINE/p.filename).is_file() for p in components.BUNDLED.values()),
+                bundled={k:v.version for k,v in components.BUNDLED.items()},
+                winget=(Path(os.getenv("LOCALAPPDATA",""))/"Microsoft/WindowsApps/winget.exe").is_file(),
                 tailscale=installed(network.tailscale),speech=dictation.available(),remote=bool(net.url and not net.fingerprint))
+
+
+class ComponentAction(BaseModel, extra="forbid"):
+    action: Literal["recommended","check","tailscale","speech","android","ntfy","codex","claude"]
+
+
+@admin.post("/api/components")
+def component_action(body: ComponentAction):
+    if not components.manager.start(body.action):
+        raise HTTPException(409,"请等待当前操作完成")
+    return components.manager.status()
+
+
+@admin.get("/api/components")
+def component_progress():
+    return components.manager.status()
+
+
+@admin.get("/api/components/qr/{key}")
+def component_qr(key: Literal["android","ios","ntfy"]):
+    data=io.BytesIO()
+    item=components.manager.updates.get(key)
+    qrcode.make(item.url if item else components.MOBILE[key],border=3).save(data,format="PNG")
+    return Response(data.getvalue(),media_type="image/png")
+
+
+@phone.get("/api/components/apk/{key}")
+def phone_package(key: Literal["android","ntfy"]):
+    item=components.manager.apks.get(key)
+    path=components.cached(item) if item else None
+    if not path:
+        raise HTTPException(404)
+    return FileResponse(path,filename=item.filename,media_type="application/vnd.android.package-archive")
 
 
 @admin.get("/api/network")
@@ -854,6 +894,8 @@ def revoke(device: str):
 
 @admin.post("/api/shutdown")
 def shutdown():
+    if components.manager.status()["busy"]:
+        raise HTTPException(409,"请等待当前操作完成")
     if pending or outbox or starts.busy():
         raise HTTPException(409, "请等待正在投递的消息结束")
     server.should_exit = True
@@ -864,6 +906,9 @@ if __name__ == "__main__":
     if getattr(sys, "frozen", False):
         import ctypes
         ctypes.windll.kernel32.SetDllDirectoryW(None)
+    if "--prepare-full" in sys.argv:
+        components.offline_zip(lambda stage,n,total:print(f"\r{stage} {n//1048576} / {total//1048576} MB",end="",flush=True))
+        sys.exit(0)
     if "--self-test" in sys.argv:
         import ssl
         import sqlite3

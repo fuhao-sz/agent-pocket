@@ -196,7 +196,8 @@ async function hostSettings(){
    (d.available.length?'<form id="linkHost"><select aria-label="选择电脑">'+d.available.map(h=>'<option value="'+html(h.host)+'">'+html(h.name)+(h.online?'':' · 离线')+'</option>').join('')+
      '</select><input required autocomplete="off" inputmode="numeric" maxlength="8" pattern="[0-9]{8}" placeholder="配对码"><button class="primary">配对</button></form>':'<p>尚未发现其他电脑</p>')+
    '<button id="refreshHosts">刷新电脑</button>'+
-   (d.installer?'<p><a href="/api/installer" download>下载第二台电脑的 Windows 便携包</a></p>':'');
+     (d.installer?'<p><a href="/api/installer" download>下载第二台电脑的 Windows 便携包</a></p>':'')+
+     (d.apks||[]).map(k=>'<p><a href="/api/components/apk/'+k+'" download>'+ (k==='android'?'Tailscale':'ntfy')+' · Android APK ↓</a></p>').join('');
   box.querySelectorAll('[data-switch]').forEach(b=>b.onclick=()=>switchMachine(b.dataset.switch,computers.find(h=>h.id===b.dataset.switch).host.split('.')[0]));
   box.querySelectorAll('[data-remove]').forEach(b=>b.onclick=async()=>{
    if(!confirm('移除这台电脑的连接？'))return;
@@ -232,18 +233,4 @@ async function folderSettings(){
   $('#addFolder').onsubmit=e=>{e.preventDefault();update($('#addFolder input').value)};
   box.querySelectorAll('[data-folder]').forEach(b=>b.onclick=()=>update(paths[Number(b.dataset.folder)],true));
  }catch(e){box.textContent=e.message}
-}
-
-async function setupChecklist(){
- const parent=$('#hostSettings');
- const card=document.createElement('div');card.className='card setup';
- parent.before(card);
- try{
-  const data=await api('setup');
-  if(!card.isConnected)return;
-  card.innerHTML='<div class="host-heading"><h2>系统检查</h2><small>v'+html(data.version)+'</small></div>'+
-   [['codex','Codex CLI','https://developers.openai.com/codex/cli/'],['claude','Claude Code','https://code.claude.com/docs/en/setup'],['tailscale','Tailscale','https://tailscale.com/download/windows'],['speech','Paraformer','']].map(([key,name,link])=>
-    '<div class="pc"><div>'+name+'</div>'+(data[key]?'<span class="badge running">可用</span>':link?'<a href="'+link+'" rel="noreferrer noopener" target="_blank">安装指南</a>':'<small>未安装或未检测到</small>')+'</div>').join('')+
-    '<p>先在电脑上登录已安装的 Agent，再连接 Tailscale 并扫码配对。</p>';
- }catch(e){card.textContent=e.message}
 }

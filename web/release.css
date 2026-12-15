@@ -50,6 +50,28 @@
 .loginbox [data-language]{margin-top:10px}
 .setup a{color:var(--mint)}
 .setup .pc{padding-block:9px}
+.setup .pc{flex-wrap:wrap;gap:10px}
+.setup .pc>div{min-width:116px}
+.setup button{padding:9px 13px;margin-top:0}
+.setup button:disabled{opacity:.5}
+.setup .actions,.setup [data-pair-now]{margin-top:14px}
+.setup a{font-size:13px}
+.setup-tag{font-size:12px;color:#72501c;background:#fff4dc;padding:5px 9px;border-radius:8px}
+.setup-tag.ok{color:#08674f;background:#e2f8f0}
+.setup-status:not(:empty){background:#f0f6f6;padding:12px;margin-top:12px;border-radius:10px;font-size:14px;line-height:1.65}
+.setup-status progress{display:block;width:100%;margin-top:6px;accent-color:#067b63}
+.setup-status button{margin-inline:8px}
+.setup .phone-help{width:100%;border:1px solid var(--line);padding:6px;margin:16px 0}
+.setup .phone-code,.setup .platforms{padding:0}
+.setup .phone-code>div{padding:0}
+.setup .phone-code img{image-rendering:pixelated}
+.phone-help summary{cursor:pointer;color:#067b63;font-weight:600}
+.phone-help summary:after{content:'＋';margin-left:auto}
+.phone-help[open] summary:after{content:'−'}
+.platforms,.phone-code{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.phone-code>div{flex:1;min-width:180px}
+.phone-code small{display:block;margin-top:8px;color:var(--muted)}
+.platforms [aria-pressed=true]{background:#0c5146;color:white}
 :lang(en) .metrics{justify-content:space-between;gap:9px}
 :lang(en) .metrics span{white-space:normal}
 :lang(en) .fold em{font-size:11px}

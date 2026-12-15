@@ -6,9 +6,14 @@
 
 ## 1. 在 Windows 电脑上准备好二维码
 
-1. 在 Windows 10/11 x64 上安装并登录 [Codex](https://developers.openai.com/codex/cli/) 或 [Claude Code](https://code.claude.com/docs/en/setup)，再安装并登录 [Tailscale 电脑版](https://tailscale.com/download/windows)。
-2. 下载 [Agent Pocket Windows 安装包](https://github.com/fuhao-sz/agent-pocket/releases/latest/download/AgentPocket-Windows-x64.zip)。完整解压后，双击 `install.cmd` 安装，或双击 `AgentPocket.exe` 直接运行。
-3. 打开「设备」，找到「连接手机」，点 **开启远程访问**。出现「Tailscale 私网 · 等待配对」后保留这个页面。外出使用手机流量要选远程访问。
+1. 在 Windows 10/11 x64 下载 [Agent Pocket 标准版](https://github.com/fuhao-sz/agent-pocket/releases/latest/download/AgentPocket-Windows-x64.zip)。完整解压后，双击带齿轮的 `install.cmd` 选择安装位置，或双击 `AgentPocket.exe` 直接运行。
+2. 打开「设备 → 安装助手」，安装并登录 [Codex](https://developers.openai.com/codex/cli/) 或 [Claude Code](https://code.claude.com/docs/en/setup)。点 **一键安装推荐组件**，按系统提示确认。无需语音时可单独安装 [Tailscale](https://tailscale.com/download/windows)。在系统托盘打开 Tailscale 登录并连接。
+
+<img src="assistant-zh.png" width="610" alt="电脑端安装助手，选择推荐组件并展开手机安装助手">
+
+展开「手机安装助手」用手机扫码下载 Tailscale。安卓无法访问下载站时，点「用电脑下载 APK」，在可信 Wi-Fi 下选「仅局域网」，核对证书指纹后按第 3 步配对，再从手机「设备 → 我的电脑」下载。切换网络模式会断开原连接。
+
+在电脑「设备」页找到「连接手机」，点 **开启远程访问**。出现「Tailscale 私网 · 等待配对」后保留这个页面。使用手机流量需要用这个私网地址配对。
 
 <img src="connect-zh.png" width="610" alt="电脑端连接手机面板，开启远程访问后显示二维码、8 位配对码和生成新码按钮">
 
