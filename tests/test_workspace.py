@@ -22,7 +22,8 @@ import peers
 class WorkspaceTests(TestCase):
     def setUp(self):
         tmp=self.enterContext(TemporaryDirectory())
-        self.root=Path(tmp)
+        # Match the resolved data directory used by the app, even with 8.3 TEMP paths.
+        self.root=Path(tmp).resolve()
         self.folder=self.root/"项目"
         self.folder.mkdir()
         self.file=self.folder/"my report (2).pdf"
@@ -141,7 +142,9 @@ class WorkspaceTests(TestCase):
         self.assertEqual(400,self.phone.post("/api/uploads?name=hello.png",content=b"invalid").status_code)
         self.assertEqual(400,self.phone.post("/api/uploads?name=hello.exe",content=b"invalid").status_code)
         self.assertEqual(413,self.phone.post("/api/start",content=b"x"*30000).status_code)
-        data=self.phone.post(path,content=b"x"*30000).json()
+        response=self.phone.post(path,content=b"x"*30000)
+        self.assertEqual(200,response.status_code,response.text)
+        data=response.json()
         body=dict(key=uuid4().hex,text="read",files=[data["id"]],mode="plan",effort="high")
         code=app.configure(app.Mode(mode="renew"))["code"]
         other.post("/api/login",json={"code":code})

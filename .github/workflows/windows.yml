@@ -15,12 +15,12 @@ jobs:
       POCKET_WORK: ${{ github.workspace }}\build\work
       POCKET_DATA: ${{ github.workspace }}\build\private
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
           architecture: x64
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: '22'
       - name: Inventory and unit tests
@@ -42,7 +42,7 @@ jobs:
           if ($LASTEXITCODE) { throw 'Standard package check failed' }
           Expand-Archive $zip "$env:RUNNER_TEMP\pocket-zip"
           & "$env:RUNNER_TEMP\pocket-zip\AgentPocket\install.ps1" -Destination "$env:RUNNER_TEMP\pocket-installed" -NoShortcut -NoLaunch
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: AgentPocket-Windows-x64
           path: |

@@ -40,7 +40,7 @@ if len(sys.argv)==1:
     sys.exit()
 
 port=int(sys.argv[1])
-root=Path(sys.argv[2])/str(port)
+root=Path(sys.argv[2]).resolve()/str(port)
 root.mkdir()
 os.environ["POCKET_DATA"]=str(root)
 import app
